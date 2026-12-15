@@ -1,0 +1,14 @@
+.gitignore
+  h_5636401b2999aa 1,3-10,12,14-21,23-27,29-134,136-152,154-223
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e698929c7533bacacec1ed053316b021b839f306",
+  "prompts": {},
+  "humans": {
+    "h_5636401b2999aa": {
+      "author": "BharathVasanth12 <Bharath.vasanthkumar@gmail.com>"
+    }
+  }
+}
