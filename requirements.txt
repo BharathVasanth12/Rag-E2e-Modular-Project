@@ -1,0 +1,16 @@
+langchain
+langchain_community
+langchain_openai
+langchain_ollama
+langchain-huggingface
+faiss-cpu
+flashrank
+sentence-transformers
+pydantic
+python-dotenv
+beautifulsoup4
+requests
+streamlit
+wikipedia
+langgraph
+pypdf

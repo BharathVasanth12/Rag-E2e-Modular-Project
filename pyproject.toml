@@ -1,0 +1,33 @@
+[project]
+name = "rag-e2e-project"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "BharathVasanth12", email = "Bharath.vasanthkumar@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "faiss-cpu>=1.15.1",
+    "flashrank>=0.2.10",
+    "ipykernel>=7.4.0",
+    "langchain>=1.4.4",
+    "langchain-community>=0.4.2",
+    "langchain-huggingface>=1.2.3",
+    "langchain-ollama>=1.1.0",
+    "langchain-openai>=1.7.0",
+    "langgraph>=1.2.14",
+    "pydantic>=2.14.0",
+    "pypdf>=6.20.0",
+    "python-dotenv>=1.2.4",
+    "rank-bm25>=0.2.2",
+    "requests>=2.34.2",
+    "sentence-transformers>=6.1.0",
+    "streamlit>=1.65.0",
+    "truststore>=0.10.4",
+    "wikipedia>=1.4.0",
+]
+
+[tool.uv]
+package = false

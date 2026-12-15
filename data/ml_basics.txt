@@ -1,0 +1,2213 @@
+MACHINE LEARNING BASICS AND ALGORITHMS
+A High-Level Guide for Students and Practitioners
+
+==============================================================================
+TABLE OF CONTENTS
+==============================================================================
+
+1.  What Machine Learning Is
+2.  How Machine Learning Differs from Traditional Programming
+3.  A Brief History of the Field
+4.  Core Vocabulary
+5.  Types of Machine Learning
+6.  The Machine Learning Workflow
+7.  Data: The Foundation of Every Model
+8.  Features and Representation
+9.  Training, Validation, and Testing
+10. Bias, Variance, Overfitting, and Underfitting
+11. Supervised Learning Overview
+12. Linear Regression
+13. Logistic Regression
+14. k-Nearest Neighbors
+15. Naive Bayes
+16. Decision Trees
+17. Support Vector Machines
+18. Ensemble Methods
+19. Random Forests
+20. Gradient Boosting
+21. Unsupervised Learning Overview
+22. Clustering: k-Means
+23. Hierarchical Clustering
+24. Density-Based Clustering
+25. Dimensionality Reduction and PCA
+26. Association Rules at a High Level
+27. Semi-Supervised and Self-Supervised Learning
+28. Reinforcement Learning Overview
+29. Neural Networks at a High Level
+30. Deep Learning Families
+31. Evaluation Metrics for Classification
+32. Evaluation Metrics for Regression
+33. Ranking, Clustering, and Other Metrics
+34. Cross-Validation and Robust Evaluation
+35. Regularization and Model Selection
+36. Feature Engineering in Practice
+37. Handling Imbalanced Data
+38. Time Series and Sequential Data
+39. Recommendation Systems at a High Level
+40. Natural Language Processing Basics
+41. Computer Vision Basics
+42. Generative Models at a High Level
+43. Practical Engineering Concerns
+44. Ethics, Fairness, and Responsible Use
+45. Common Failure Modes
+46. How to Choose an Algorithm
+47. A Compact Algorithm Map
+48. Glossary
+49. Suggested Learning Path
+50. Closing Summary
+
+
+==============================================================================
+1. WHAT MACHINE LEARNING IS
+==============================================================================
+
+Machine learning is a family of methods that let computers improve at a task
+by learning patterns from data rather than by following only hand-written
+rules.
+
+A machine learning system is given examples, observations, or rewards. It
+then builds an internal model that can make predictions, group items, rank
+options, or choose actions.
+
+The central idea is generalization. A useful model is not one that only
+repeats the training data. It is one that performs well on new, unseen cases
+drawn from a similar distribution.
+
+Machine learning sits inside the broader field of artificial intelligence.
+AI includes search, planning, knowledge representation, robotics, and more.
+Machine learning is the part that emphasizes statistical pattern discovery.
+
+In everyday terms, machine learning is how spam filters learn which emails
+are junk, how recommendation engines suggest movies, and how speech systems
+map sound to text.
+
+It is also how medical imaging tools flag possible anomalies, how banks
+score credit risk, and how factories detect defective parts from sensor
+streams.
+
+The field is practical as well as theoretical. Theory explains what can be
+learned, how much data is needed, and why some methods fail. Practice is
+about data quality, evaluation, deployment, and maintenance.
+
+A model is a compressed description of regularities in data. Linear models
+compress those regularities into weights. Trees compress them into splits.
+Neural networks compress them into layered transformations.
+
+Learning is the process of adjusting those internal parameters so that a
+chosen objective improves. The objective might be prediction error, likelihood,
+ranking quality, clustering compactness, or long-term reward.
+
+Machine learning is not magic. It cannot invent signal that is not present
+in the data. If the data is biased, incomplete, or poorly labeled, the model
+will reflect those problems.
+
+The value of machine learning grows when the mapping from inputs to outputs
+is too complex, too changing, or too large to encode by hand.
+
+
+==============================================================================
+2. HOW MACHINE LEARNING DIFFERS FROM TRADITIONAL PROGRAMMING
+==============================================================================
+
+In traditional programming, a person writes explicit rules. Input goes in,
+rules execute, and output comes out.
+
+In machine learning, a person provides data and a learning procedure. The
+procedure searches for a function that maps inputs to useful outputs.
+
+Traditional software is excellent when the rules are known, stable, and
+easy to express. Tax calculation, sorting, and many business workflows fit
+this pattern.
+
+Machine learning is useful when the rules are fuzzy. What makes an image a
+cat? What phrasing indicates customer frustration? Those questions are hard
+to encode as if-then statements.
+
+The two styles often work together. A production system may use ordinary
+code for data collection, validation, and business constraints, then call a
+model for the uncertain part of the decision.
+
+Traditional programs are usually deterministic and easier to audit line by
+line. Models are statistical. Their behavior is described by metrics, error
+analysis, and monitoring rather than by a single exact trace.
+
+Debugging also differs. In conventional code, a bug is often a wrong
+condition or a missing case. In machine learning, a failure may come from
+bad labels, distribution shift, leakage, or an unsuitable model class.
+
+Maintenance differs too. A conventional function may remain correct for
+years. A model can degrade as the world changes, even if the code stays the
+same. This is why monitoring and retraining matter.
+
+Machine learning does not replace software engineering. It adds a new kind
+of artifact: a trained model that must be versioned, tested, and governed.
+
+
+==============================================================================
+3. A BRIEF HISTORY OF THE FIELD
+==============================================================================
+
+The idea that machines could learn from experience is older than modern
+computers. Early cybernetics and statistics already asked how systems adapt.
+
+In the 1950s and 1960s, researchers explored neural models, decision
+procedures, and pattern recognition. Some methods were ambitious and later
+stalled because of limited data and compute.
+
+The 1980s brought renewed interest in neural networks, decision trees, and
+probabilistic methods. Expert systems were popular in industry, but they
+were expensive to maintain when rules multiplied.
+
+The 1990s and 2000s saw strong progress in statistical learning. Support
+vector machines, boosting, graphical models, and kernel methods became
+central. The emphasis shifted toward generalization theory and empirical
+risk minimization.
+
+The 2010s marked the deep learning wave. Large labeled datasets, GPUs, and
+better architectures made neural networks dominant in vision, speech, and
+later language.
+
+The 2020s expanded foundation models, self-supervised learning, and
+multimodal systems. Models trained at large scale can be adapted to many
+downstream tasks with less task-specific labeling.
+
+Throughout this history, older methods did not disappear. Linear models,
+trees, and boosting remain first-line tools for tabular data. Deep networks
+excel when inputs are high-dimensional and structured, such as images,
+audio, and text.
+
+A practical lesson from history is humility. No single paradigm won forever.
+Useful systems combine ideas: statistics, optimization, representation
+learning, and careful evaluation.
+
+
+==============================================================================
+4. CORE VOCABULARY
+==============================================================================
+
+An example, also called an instance or a sample, is one observation. It
+might be a row in a table, an image, a sentence, or a user session.
+
+A feature is a measurable property of an example. Age, pixel intensities,
+word counts, and click rates can all be features.
+
+A label is the target we want to predict in supervised learning. It may be
+a category, a number, a ranking, or a structured object.
+
+A dataset is a collection of examples. It is often split into training,
+validation, and test sets.
+
+A model is the learned function. After training, it maps new inputs to
+predictions.
+
+Parameters are values inside the model that learning adjusts, such as
+weights or split thresholds.
+
+Hyperparameters are choices made by the practitioner, such as learning
+rate, tree depth, or number of neighbors. They are not usually learned from
+the main training objective in the same way as parameters.
+
+An objective function, or loss function, measures how wrong a prediction
+is. Training tries to reduce this loss.
+
+Inference is the act of using a trained model to produce an output for a
+new input.
+
+A baseline is a simple method used as a comparison. If a complex model
+cannot beat a strong baseline, complexity may not be justified.
+
+Distribution shift happens when production data differs from training data.
+Models often degrade under shift.
+
+Leakage is accidental use of information that would not be available at
+prediction time. It makes evaluation look better than real performance.
+
+These terms appear throughout the rest of this guide. Understanding them
+makes algorithm discussions much easier.
+
+
+==============================================================================
+5. TYPES OF MACHINE LEARNING
+==============================================================================
+
+The most common split is by the kind of feedback the learner receives.
+
+Supervised learning uses labeled examples. The model sees input and desired
+output together. Classification and regression are the main families.
+
+Unsupervised learning uses unlabeled data. The goal is to discover
+structure: clusters, factors, densities, or compressed representations.
+
+Semi-supervised learning mixes a small labeled set with a large unlabeled
+set. This is common when labeling is expensive.
+
+Self-supervised learning creates pretext tasks from the data itself, such
+as predicting a masked word or a missing image patch. It is a major reason
+modern language and vision models scale.
+
+Reinforcement learning learns from rewards and penalties through interaction
+with an environment. The learner is an agent that takes actions over time.
+
+There are also useful splits by output type.
+
+Classification predicts discrete classes, such as spam or not spam.
+
+Regression predicts continuous values, such as house price or temperature.
+
+Ranking orders items, such as search results.
+
+Structured prediction outputs objects with internal structure, such as
+parse trees or image segmentations.
+
+Density estimation models how data is distributed.
+
+Generative modeling tries to create new samples that look like the training
+data.
+
+Another split is by how the model is updated.
+
+Batch learning trains on a fixed dataset.
+
+Online learning updates as new examples arrive.
+
+Transfer learning reuses knowledge from one task or domain on another.
+
+Multi-task learning trains one model on several related tasks at once.
+
+These categories overlap. A system can be self-supervised in pretraining
+and supervised in fine-tuning. A recommender can mix ranking, clustering,
+and reinforcement learning.
+
+
+==============================================================================
+6. THE MACHINE LEARNING WORKFLOW
+==============================================================================
+
+A healthy project rarely starts by choosing a fancy algorithm. It starts by
+clarifying the decision the model should support.
+
+First, define the problem. What is the input? What is the output? Who will
+use the prediction? What action follows from it?
+
+Second, decide how success will be measured. Accuracy may be the wrong
+metric. Cost, latency, fairness, recall on a rare class, or business lift
+may matter more.
+
+Third, collect and inspect data. Look at missing values, outliers, label
+quality, duplicates, and whether the data matches production.
+
+Fourth, establish a simple baseline. A rule, a linear model, or a shallow
+tree often reveals how hard the problem is.
+
+Fifth, iterate on features, models, and error analysis. Most gains come
+from better data and better problem framing, not from tiny architecture
+tweaks.
+
+Sixth, validate with a protocol that mimics reality. Time-based splits are
+needed for temporal problems. User-based splits are needed when leakage
+across users is a risk.
+
+Seventh, consider deployment constraints. A model that is slightly more
+accurate but too slow, too expensive, or too opaque may be unusable.
+
+Eighth, monitor after launch. Track input drift, prediction drift, latency,
+and outcome quality. Plan retraining.
+
+This workflow is cyclical. New errors send you back to data and metrics.
+Machine learning is an empirical loop, not a one-pass recipe.
+
+Documentation is part of the workflow. Record data sources, label rules,
+split logic, and known limitations. Future you, and future teammates, will
+need that context.
+
+Reproducibility belongs here too. Fix random seeds where it helps, version
+datasets, and store training configurations. A result that cannot be
+recreated is hard to trust.
+
+
+==============================================================================
+7. DATA: THE FOUNDATION OF EVERY MODEL
+==============================================================================
+
+Algorithms get attention, but data usually determines the ceiling of
+performance.
+
+Good data is relevant, representative, correctly labeled, and timely. Poor
+data produces models that look sophisticated and still fail.
+
+Raw data is rarely model-ready. Tables have missing cells. Text has noise.
+Images have lighting variation. Sensors fail. People disagree on labels.
+
+Label quality deserves special care. If two experts often disagree, the
+task may be ambiguous. The model cannot be more consistent than the labels
+unless the disagreement itself is modeled.
+
+Sampling matters. If rare but important events are missing, the model will
+not learn them. If one hospital, one city, or one customer segment dominates
+the dataset, the model may not travel well.
+
+Duplicates can inflate scores when the same example appears in train and
+test. Near-duplicates in text and images are a common hidden problem.
+
+Privacy and consent are data issues as well as legal issues. A dataset can
+be technically convenient and still inappropriate to use.
+
+Data documentation should describe who is in the data, who is missing, how
+labels were created, and known biases.
+
+Volume is not the only axis. A smaller, cleaner, well-targeted dataset can
+beat a huge messy one, especially for classical models.
+
+For deep learning, scale often helps, but only if the additional data is
+sufficiently related to the task. More of the wrong data can hurt.
+
+Data versioning is a practical necessity. When a model changes, you need to
+know whether the code changed, the features changed, or the data changed.
+
+In short, treat data work as core modeling work. It is not a prelude you
+rush through.
+
+
+==============================================================================
+8. FEATURES AND REPRESENTATION
+==============================================================================
+
+A model does not see the world. It sees a representation of the world.
+
+For tabular data, representation often means columns: numeric measurements,
+categories, timestamps, and derived ratios.
+
+For text, representation may be bag-of-words counts, TF-IDF scores, or
+dense embeddings from a language model.
+
+For images, representation may be raw pixels, hand-crafted descriptors, or
+features from a convolutional or vision transformer network.
+
+The same reality can be encoded in many ways. The encoding changes what is
+easy or hard for a given algorithm.
+
+Linear models need features that make the target roughly linear in those
+features. Trees can split on raw values more flexibly. Neural nets can
+learn features, but they still depend on input format and scaling.
+
+Feature scaling is important for methods that use distances or gradient
+steps, such as k-nearest neighbors, SVM, logistic regression, and many
+neural networks. Tree methods are often more robust to monotonic scaling.
+
+Categorical variables can be encoded as one-hot vectors, ordinal codes,
+target encodings, or embeddings. Each choice has tradeoffs in dimensionality,
+leakage risk, and interpretability.
+
+Missingness can itself be a signal. Sometimes the fact that a value is
+absent is more informative than an imputed number.
+
+Feature leakage is a frequent trap. A column that is a near-proxy for the
+label, or that is filled in after the decision, can create spectacular
+offline scores and useless production models.
+
+Good representation design is part science and part craft. Domain knowledge
+still matters, even in the age of learned features.
+
+
+==============================================================================
+9. TRAINING, VALIDATION, AND TESTING
+==============================================================================
+
+If you train and evaluate on the same examples, you will overestimate
+performance. The model can memorize.
+
+The usual remedy is to split data.
+
+The training set is used to fit parameters.
+
+The validation set is used to compare models, tune hyperparameters, and
+make development decisions.
+
+The test set is used once, or rarely, as a final estimate of generalization.
+
+Random splits are fine when examples are independent and identically
+distributed. Many real problems violate that assumption.
+
+In time series, always respect time. Train on the past and evaluate on the
+future. Random shuffling leaks tomorrow into today.
+
+In user modeling, a user should usually not appear in both train and test
+if the production task is to serve new users.
+
+Nested validation is needed when tuning is aggressive. Otherwise, the
+validation set becomes a hidden training set.
+
+A holdout set that is too small gives noisy estimates. A training set that
+is too small yields a weak model. There is a tradeoff, which is one reason
+cross-validation exists.
+
+You should also think about the unit of splitting. Is an example a row, a
+patient, a document, a session, or a household? Splitting at the wrong unit
+creates leakage.
+
+The test set should reflect the deployment population. A model tested only
+on easy, clean cases will disappoint in the wild.
+
+Never keep tuning until the test set looks good and then report that number
+as unbiased. That is a quiet form of overfitting to the test set.
+
+
+==============================================================================
+10. BIAS, VARIANCE, OVERFITTING, AND UNDERFITTING
+==============================================================================
+
+Prediction error can be understood through bias and variance, plus
+irreducible noise.
+
+Bias is error from a model that is too simple or too constrained to capture
+the true pattern. A linear model fit to a strongly curved relationship has
+high bias.
+
+Variance is error from sensitivity to the particular training sample. A
+very flexible model can change dramatically if the data sample changes.
+
+Overfitting is when the model fits training idiosyncrasies and noise. Train
+performance looks strong. Test performance is weaker.
+
+Underfitting is when the model is too crude. Both train and test performance
+are weak.
+
+The bias-variance tradeoff is the balancing act between these extremes.
+More flexibility can reduce bias and increase variance.
+
+Regularization, more data, simpler models, and ensembling are common tools
+for managing this tradeoff.
+
+Noise in labels and inputs sets a floor on achievable error. No algorithm
+removes genuine randomness in the outcome.
+
+Learning curves help diagnose the situation. If training error is high, the
+model may be underfitting. If training error is low and validation error is
+high, the model may be overfitting.
+
+Capacity is a loose word for how complex a pattern the model can represent.
+Trees with greater depth, polynomials of higher degree, and wider networks
+have more capacity.
+
+More capacity is not automatically better. It is better only when there is
+enough data and enough regularization to support it.
+
+A practical habit is to start simpler than you think you need, then add
+capacity only when error analysis shows remaining structure that a richer
+model could capture.
+
+
+==============================================================================
+11. SUPERVISED LEARNING OVERVIEW
+==============================================================================
+
+Supervised learning is the most widely used branch of machine learning in
+business applications.
+
+The learner is given pairs of inputs and targets. It searches for a function
+that predicts the target from the input.
+
+If the target is a category, the task is classification. Binary
+classification has two classes. Multiclass classification has more than two.
+Multilabel classification allows several labels at once.
+
+If the target is numeric, the task is regression. The output might be a
+price, a duration, a score, or a count.
+
+Some problems sit in between. Ordinal regression predicts ordered ratings.
+Survival models predict time-to-event. Count models predict non-negative
+integers with special loss functions.
+
+Supervised methods differ in how they represent the mapping.
+
+Parametric models assume a specific form, such as a linear combination of
+features. They are often easier to interpret and need less data.
+
+Nonparametric models are more flexible and let the data determine complexity
+more directly, at the cost of data hunger and sometimes slower prediction.
+
+Discriminative models focus on predicting the label given the input.
+Generative supervised models describe how inputs and labels arise together.
+
+In practice, you care about data size, feature type, interpretability,
+latency, and whether probabilities are needed.
+
+The algorithms in the next sections are the classic supervised toolbox.
+They remain the right starting point for many tabular problems.
+
+
+==============================================================================
+12. LINEAR REGRESSION
+==============================================================================
+
+Linear regression predicts a numeric target as a weighted sum of features,
+plus an intercept.
+
+At a high level, the model assumes that the target is approximately a
+straight-line function of the features. With many features, that "line" is
+a hyperplane.
+
+Training usually minimizes squared error. This has a clean statistical
+interpretation when noise is roughly Gaussian, but squared error is also
+used as a convenient practical loss.
+
+The learned weights tell you how the prediction changes when a feature
+increases, holding others fixed. That interpretation is simple and powerful,
+and it is also easy to misuse if features are correlated.
+
+Linear regression is fast, well understood, and a strong baseline. It can
+fail when relationships are nonlinear, when outliers dominate squared error,
+or when features interact in complicated ways.
+
+You can add nonlinearity without abandoning the linear framework by using
+transformed features: logs, polynomials, splines, or interactions.
+
+Regularized variants are common. Ridge regression shrinks weights to reduce
+variance. Lasso can drive some weights to zero and perform feature selection.
+Elastic net mixes both.
+
+Assumptions often listed in textbooks include linearity, independence of
+errors, constant variance, and limited multicollinearity. Real data often
+violates them. The model can still be useful, but residual plots and error
+analysis become essential.
+
+Outliers deserve attention. A few extreme points can tilt the fit. Robust
+regression methods reduce that sensitivity.
+
+Linear regression is not old-fashioned. It is often the right model when
+you need transparency, when data is limited, or when the relationship is
+genuinely close to linear.
+
+
+==============================================================================
+13. LOGISTIC REGRESSION
+==============================================================================
+
+Logistic regression is the standard linear model for classification.
+
+Despite the name, it is not a regression model in the everyday sense. It
+predicts the probability of a class, usually through a logistic or softmax
+function.
+
+For binary problems, it models the log-odds of the positive class as a
+linear function of the features. The output is a probability between 0 and
+1.
+
+Training typically maximizes likelihood, which is equivalent to minimizing
+log loss, also called cross-entropy.
+
+The method is popular because it is fast, produces calibrated-enough
+probabilities in many settings, and yields coefficients that can be
+interpreted as effects on log-odds.
+
+It shares linear regression's limitations. Nonlinear decision boundaries
+require feature transforms or a different model class.
+
+Regularization is important when features are many and correlated. L2
+regularization is the default in many libraries. L1 can sparsify weights.
+
+Logistic regression is a close relative of linear models used in neural
+networks. A neural net can be viewed as learned features followed by a
+logistic or softmax layer.
+
+Class imbalance affects the model. If one class is rare, a default threshold
+of 0.5 may be a poor operating point. You may need class weights, resampling,
+or a threshold chosen for precision-recall tradeoffs.
+
+Multiclass logistic regression, often called multinomial logistic or softmax
+regression, extends the same idea to more than two classes.
+
+As a baseline for classification, logistic regression is as important as
+linear regression is for numeric prediction. Always try it before claiming
+that a problem needs a more exotic method.
+
+
+==============================================================================
+14. k-NEAREST NEIGHBORS
+==============================================================================
+
+k-nearest neighbors, or k-NN, is one of the simplest algorithms to explain.
+
+To predict a new example, find the k most similar training examples and
+combine their labels. For classification, take a majority vote. For
+regression, take an average.
+
+Similarity is usually a distance in feature space, such as Euclidean
+distance. That makes feature scaling critical. A feature with a large
+numeric range can dominate the distance.
+
+The method is called lazy or instance-based because it stores training data
+and delays most work until prediction time.
+
+Its strengths are simplicity and flexibility. It can model complex
+boundaries without an explicit training stage beyond storing data.
+
+Its weaknesses are speed and sensitivity. Prediction can be slow on large
+datasets. Irrelevant features distort distances. The choice of k and of
+distance metric strongly affects results.
+
+Small k can overfit local noise. Large k can oversmooth and ignore local
+structure.
+
+k-NN also suffers in high dimensions. Distances become less informative as
+dimension grows. This is one face of the curse of dimensionality.
+
+Weighted k-NN gives nearer neighbors more influence. That often helps, but
+it does not remove the underlying distance-geometry problems.
+
+In practice, k-NN is useful for small datasets, as a diagnostic tool, and
+in problems where a good similarity metric already exists.
+
+It is less often the production default for large tabular tasks, where trees
+and linear models tend to be more robust and cheaper to serve.
+
+
+==============================================================================
+15. NAIVE BAYES
+==============================================================================
+
+Naive Bayes is a family of probabilistic classifiers based on Bayes theorem
+and a strong independence assumption.
+
+The "naive" part is the assumption that features are independent given the
+class. That assumption is often false. The method can still work well,
+especially in high-dimensional sparse problems such as text.
+
+At a high level, the model estimates how likely the data is under each
+class, then picks the class with the highest posterior probability.
+
+Gaussian Naive Bayes assumes real-valued features are normally distributed
+within each class.
+
+Multinomial Naive Bayes is common for word counts.
+
+Bernoulli Naive Bayes is used for binary features, such as word presence.
+
+The method trains quickly, needs relatively little data, and is easy to
+implement. It can provide surprisingly strong baselines for document
+classification.
+
+Because of the independence assumption, predicted probabilities may be
+poorly calibrated even when class assignments are decent. If you need
+reliable probabilities, consider calibration or a different model.
+
+Zero-count problems in discrete features are handled with smoothing, so
+unseen words do not make the probability collapse to zero.
+
+Naive Bayes is a reminder that a model can be "wrong" as a description of
+the world and still be useful as a decision rule.
+
+Use it when you want a fast, simple probabilistic baseline, particularly
+for text or other sparse categorical data.
+
+
+==============================================================================
+16. DECISION TREES
+==============================================================================
+
+A decision tree asks a sequence of questions about features and routes each
+example to a leaf.
+
+Each internal node is a split, such as "age greater than 40" or "city is
+Paris". Each leaf holds a prediction: a class, a class distribution, or a
+numeric value.
+
+Trees are appealing because people can read them. A shallow tree is close
+to a flowchart.
+
+They can capture nonlinear relationships and feature interactions without
+manual transforms. They also handle mixed feature types reasonably well.
+
+Training is usually a greedy search. At each node, the algorithm chooses
+the split that most improves a criterion such as Gini impurity, entropy, or
+variance reduction.
+
+Greedy growing can miss globally better trees. This is one reason single
+trees are often unstable.
+
+Deep trees overfit. They keep splitting until leaves are pure or nearly
+pure, including pure on noise.
+
+Stopping rules and pruning reduce that risk. You can limit depth, require a
+minimum number of samples in a leaf, or grow a large tree and then prune it.
+
+Trees do not require feature scaling. Monotonic transforms of a numeric
+feature often leave the splits essentially unchanged.
+
+They can struggle with linear relationships that would be easy for linear
+regression, because they approximate a diagonal trend with many rectangular
+steps.
+
+They are also sensitive to small data changes. A different sample can yield
+a different first split, which changes the whole tree.
+
+For these reasons, a single decision tree is often a teaching tool and a
+building block, while ensembles of trees are the industrial workhorses.
+
+
+==============================================================================
+17. SUPPORT VECTOR MACHINES
+==============================================================================
+
+Support vector machines, or SVMs, find a decision boundary with a large
+margin between classes.
+
+In the linearly separable case, the idea is to place a hyperplane so that
+the gap between the nearest points of each class is as wide as possible.
+Those nearest points are the support vectors.
+
+A wide margin is attractive because it is linked to better generalization
+in theory, under certain assumptions.
+
+When classes overlap, soft-margin SVMs allow some mistakes and still try to
+keep the margin large.
+
+The kernel trick is the famous extension. It lets SVMs operate in a richer
+feature space without computing that space explicitly. Polynomial and radial
+basis function kernels are classic choices.
+
+At a high level, a kernel encodes similarity between examples. Choosing a
+kernel is choosing a notion of which points should be treated as close.
+
+SVMs were among the strongest off-the-shelf methods before deep learning
+and boosting became so dominant. They still work well on medium-sized
+problems with well-scaled features.
+
+They scale less gracefully to very large datasets than linear models or
+some tree ensembles. Training time and memory can become issues.
+
+Feature scaling is important. The kernel depends on distances or inner
+products.
+
+SVMs can be used for regression as well, through support vector regression,
+which tries to fit a tube around the data.
+
+Interpretability is weaker than in linear models or shallow trees. The
+support vectors and kernel weights do not always tell a simple story.
+
+Use SVMs when you have moderate data, a good similarity notion, and a need
+for a strong classical classifier.
+
+
+==============================================================================
+18. ENSEMBLE METHODS
+==============================================================================
+
+An ensemble combines several models to get a better one.
+
+The intuition is that different models make different mistakes. If their
+errors are not perfectly correlated, averaging or voting can reduce error.
+
+There are three classic families.
+
+Bagging trains models on bootstrap samples of the data and averages them.
+Random forests are the best-known bagging method.
+
+Boosting trains models sequentially. Each new model focuses on examples the
+current ensemble still gets wrong. Gradient boosting is the modern standard.
+
+Stacking trains a second-level model to combine the predictions of several
+base models.
+
+Ensembles often win competitions and industry benchmarks on tabular data.
+They raise accuracy at the cost of complexity, training time, and sometimes
+interpretability.
+
+Diversity among members is essential. Fifty copies of the same model do not
+help. Diversity can come from different data samples, different features,
+different hyperparameters, or different algorithm families.
+
+There is a diminishing-return curve. A well-tuned single model plus good
+features may beat a careless pile of models.
+
+For production, consider whether the accuracy gain is worth the extra
+latency and operational burden.
+
+Ensembles do not abolish overfitting. A boosted model can still overfit if
+it is too large or trained too long. Regularization and validation remain
+necessary.
+
+Think of ensembling as a reliability technique as well as an accuracy
+technique. Averaging can stabilize predictions.
+
+
+==============================================================================
+19. RANDOM FORESTS
+==============================================================================
+
+A random forest is a bagged collection of decision trees with extra
+randomness in feature selection.
+
+Each tree is trained on a bootstrap sample. At each split, only a random
+subset of features is considered. The forest prediction is a vote or an
+average across trees.
+
+The extra randomness decorrelates the trees. If every tree always split on
+the same dominant feature first, averaging would help less.
+
+Random forests are strong default models for tabular data. They handle
+nonlinearities, interactions, mixed types, and a fair amount of noise.
+
+They are more robust than a single tree and often need less delicate
+tuning than boosting, though tuning still helps.
+
+Important hyperparameters include number of trees, maximum depth, minimum
+leaf size, and the number of features considered at each split.
+
+More trees usually help up to a point, mainly by reducing variance. After
+that, gains flatten while compute grows.
+
+Feature importance scores can be extracted, but they must be interpreted
+with care. Correlated features share importance. High-cardinality categories
+can look more important than they are.
+
+Out-of-bag estimates provide a built-in validation-like score in some
+implementations, though a proper validation set is still wise.
+
+Random forests can be memory-heavy because they store many trees. Prediction
+is parallelizable.
+
+They are a good first nonlinear model. If a random forest cannot extract
+signal, the problem may be in the data rather than in the choice of a fancier
+algorithm.
+
+
+==============================================================================
+20. GRADIENT BOOSTING
+==============================================================================
+
+Gradient boosting builds an additive model in stages. Each new tree is
+trained to correct the residual errors of the current ensemble.
+
+At a high level, the algorithm starts with a simple prediction, such as the
+mean. It then repeatedly adds a small tree that points in the direction of
+lower loss.
+
+This idea is general. Different loss functions yield boosting for squared
+error, logistic loss, ranking, and more.
+
+Modern implementations such as XGBoost, LightGBM, and CatBoost added
+regularization, handling of missing values, efficient histograms, and better
+categorical support. These engineering advances made boosting the default
+winner on many structured-data problems.
+
+Boosting can achieve high accuracy, but it is easier to overfit than a
+random forest if you are careless. Learning rate, tree depth, number of
+boosting rounds, and subsampling are the main controls.
+
+A low learning rate with more rounds often generalizes better than a few
+aggressive steps.
+
+Early stopping on a validation set is a standard practice. Stop adding
+trees when validation loss stops improving.
+
+Boosted trees still do not automatically solve image or raw-text problems
+at the level of deep networks. Their natural habitat is tables.
+
+They can provide probability estimates, but calibration may be needed.
+
+Interpretability is better than deep nets on tables, especially with tools
+that show global feature importance and local explanations, but a large
+boosted model is not a simple flowchart.
+
+If you work with spreadsheets, logs, and business tables, learn boosting
+well. It will serve you often.
+
+
+==============================================================================
+21. UNSUPERVISED LEARNING OVERVIEW
+==============================================================================
+
+Unsupervised learning looks for structure without labels.
+
+The question is no longer "what is the correct answer?" It becomes "what
+regularities exist?" Those regularities might be groups, hidden factors,
+anomalies, or a simpler coordinate system.
+
+This is both powerful and slippery. Without labels, there is no single
+obvious accuracy number. Evaluation is often indirect and task-dependent.
+
+Common unsupervised goals include clustering, dimensionality reduction,
+density estimation, anomaly detection, and representation learning.
+
+Clustering groups similar items. Dimensionality reduction compresses
+features while keeping important variation. Density models describe where
+data lives. Anomaly detection flags points that do not fit.
+
+Unsupervised methods are used for exploration, for compression, for
+preprocessing, and as components inside larger systems.
+
+They can also create features for a later supervised model. Topic
+proportions, cluster ids, and embeddings are examples.
+
+Because success is less well defined, you should keep the downstream use in
+mind. A clustering that is statistically tidy but useless to the business
+is not a success.
+
+Visualization is a friend here. Projecting data to two dimensions can
+reveal clusters, outliers, and batch effects, with the caveat that every
+projection distorts something.
+
+Unsupervised learning is not a substitute for labels when you truly need
+a specific prediction. It is a way to understand and compress data when
+labels are absent, expensive, or incomplete.
+
+
+==============================================================================
+22. CLUSTERING: k-MEANS
+==============================================================================
+
+k-means is the most famous clustering algorithm.
+
+You choose k, the number of clusters. The algorithm places k centers and
+assigns each point to the nearest center. Then it recomputes each center as
+the mean of assigned points. It repeats until assignments stabilize.
+
+The result is a partition of the data into spherical-ish groups in feature
+space, under Euclidean distance.
+
+k-means is fast, simple, and widely available. It works best when clusters
+are compact, similarly scaled, and not heavily overlapping.
+
+It has sharp limitations.
+
+You must choose k. There is no universally correct choice. Elbow plots,
+silhouette scores, and domain knowledge are common guides, none of them
+perfect.
+
+It is sensitive to scaling. Features on larger scales dominate the notion
+of nearness.
+
+It is sensitive to initialization, though smarter initialization methods
+reduce this.
+
+It struggles with clusters of different sizes, different densities, or
+non-convex shapes.
+
+It always assigns every point to a cluster, so outliers can distort centers.
+
+Despite those limits, k-means is an excellent exploratory tool and a useful
+preprocessing step. Vector quantization, customer segmentation prototypes,
+and color compression are classic applications.
+
+If k-means finds nothing stable across random restarts, that is information.
+The data may not contain spherical clusters.
+
+Treat k-means as a geometric compression method as much as a discovery of
+true natural types.
+
+
+==============================================================================
+23. HIERARCHICAL CLUSTERING
+==============================================================================
+
+Hierarchical clustering builds a tree of groupings rather than a single
+flat partition.
+
+Agglomerative methods start with each point as its own cluster and merge
+the closest pair until one cluster remains.
+
+Divisive methods start with one cluster and split recursively. They are
+less common in basic practice.
+
+The result can be drawn as a dendrogram, a tree that shows the order and
+distance of merges.
+
+A flat clustering is obtained by cutting the tree at a chosen height. This
+lets you inspect several granularities without rerunning everything.
+
+The meaning of "closest" depends on the linkage.
+
+Single linkage uses the nearest pair of points across clusters. It can
+produce chaining, where long thin clusters form.
+
+Complete linkage uses the farthest pair. It tends to create more compact
+clusters.
+
+Average linkage sits in between.
+
+Ward linkage merges clusters in a way that keeps within-cluster variance
+small and is often a good default for Euclidean data.
+
+Hierarchical clustering is more expensive than k-means on large datasets
+because naive versions scale poorly. It is most useful for modest n and for
+interpretation.
+
+It does not require choosing k in advance, which is a practical advantage
+during exploration.
+
+As with all clustering, distances and scaling define the story. A hierarchy
+built on poorly scaled features is a hierarchy of scale artifacts.
+
+Use this method when you want a multi-resolution view of similarity, such
+as in taxonomy-style exploration.
+
+
+==============================================================================
+24. DENSITY-BASED CLUSTERING
+==============================================================================
+
+Density-based methods define clusters as dense regions separated by sparse
+regions.
+
+DBSCAN is the classic example. It needs a neighborhood radius and a minimum
+number of neighbors. Core points in dense areas grow clusters. Points in
+low-density areas can be labeled as noise.
+
+This is attractive when clusters have irregular shapes and when outliers
+should not be forced into a group.
+
+Unlike k-means, you do not pre-specify the number of clusters. The data and
+the density thresholds determine how many appear.
+
+The hard part is choosing the density parameters. If the radius is too
+small, everything is noise or tiny clusters. If it is too large, clusters
+merge.
+
+Varying density across the dataset is a known challenge. One setting may
+be too coarse in one region and too fine in another. Later variants try to
+address this.
+
+Density-based clustering depends heavily on the distance metric and on
+feature scaling, just like k-means and k-NN.
+
+These methods are useful in spatial data, anomaly-aware segmentation, and
+cases where k-means' spherical assumption is obviously wrong.
+
+They are not automatically better. On compact blob-like data, k-means may
+be simpler and more stable.
+
+The high-level lesson is that clustering algorithms encode geometric
+assumptions. You should match the assumption to the shape of the data, as
+best as you can see it.
+
+
+==============================================================================
+25. DIMENSIONALITY REDUCTION AND PCA
+==============================================================================
+
+High-dimensional data is hard to visualize, expensive to store, and
+sometimes full of redundant measurements.
+
+Dimensionality reduction seeks a smaller set of coordinates that preserve
+what matters.
+
+Principal Component Analysis, or PCA, is the standard linear method. It
+finds orthogonal directions of greatest variance and projects the data onto
+the first few of those directions.
+
+If many features are correlated, a few principal components can capture
+most of the variation.
+
+PCA is used for compression, visualization, noise reduction, and as
+preprocessing before other algorithms.
+
+It is not a clustering method, though plots of the first two components
+sometimes reveal clusters.
+
+PCA cares about variance, not about the label. A direction of high variance
+may be irrelevant to the prediction task. Supervised alternatives exist
+when labels should guide the projection.
+
+Scaling matters. Without standardization, a feature with large numeric
+range can dominate the first component.
+
+Nonlinear methods such as t-SNE and UMAP are popular for visualization.
+They try to preserve local neighborhood structure. They are excellent for
+pictures and dangerous if over-interpreted as global maps.
+
+Autoencoders learn compressed codes with neural networks. They can capture
+nonlinear structure when there is enough data.
+
+The high-level rule is to distinguish exploration from production features.
+A 2D plot can guide intuition. A learned embedding can become a feature.
+Neither should be treated as an automatic truth about the data's essence.
+
+
+==============================================================================
+26. ASSOCIATION RULES AT A HIGH LEVEL
+==============================================================================
+
+Association rule mining looks for items that appear together, classically
+in shopping baskets.
+
+A rule such as "people who buy A also buy B" is scored by support,
+confidence, and often lift.
+
+Support asks how often the itemset appears. Confidence asks how often B
+appears when A appears. Lift asks whether that co-occurrence is more than
+chance.
+
+The famous Apriori-style methods exploit the fact that frequent large
+itemsets must be built from frequent smaller ones.
+
+These techniques are easy to explain to non-specialists and can generate
+actionable retail insights. They are not a complete recommender system by
+themselves.
+
+They can produce huge numbers of rules, many of them obvious or redundant.
+Filtering and domain review are necessary.
+
+Association rules are unsupervised and correlational. They do not prove
+that one purchase causes another.
+
+Still, as a high-level pattern discovery tool, they show that machine
+learning is not only about predicting a single target column. Sometimes the
+goal is to enumerate interesting co-occurrences.
+
+Related ideas appear in market-basket analysis, log-pattern mining, and
+some approaches to feature construction.
+
+
+==============================================================================
+27. SEMI-SUPERVISED AND SELF-SUPERVISED LEARNING
+==============================================================================
+
+Labels are expensive. Unlabeled data is often plentiful.
+
+Semi-supervised learning tries to use both. Simple versions propagate labels
+to nearby unlabeled points or train a model, label confident unlabeled
+examples, and retrain.
+
+The hope is that the unlabeled data reveals the underlying manifold or
+density, so the decision boundary can sit in a low-density gap.
+
+This helps when the unlabeled data comes from the same distribution and
+when the similarity structure is meaningful. It can hurt when those
+conditions fail.
+
+Self-supervised learning is a related and currently more influential idea.
+The model is trained on a task created from the input itself.
+
+In language, hide a token and predict it. In vision, predict a missing
+patch, a rotation, or a nearby view. Contrastive methods pull two views of
+the same example together and push other examples apart.
+
+The result is a representation that can be reused for many downstream tasks
+with lighter supervision.
+
+This is the engine behind modern foundation models. Pretrain on a huge
+unlabeled or weakly labeled corpus, then adapt.
+
+At a high level, self-supervision converts structure already present in
+data into a training signal. It does not remove the need for evaluation on
+the real task.
+
+For most classical tabular problems, self-supervision is less dominant than
+in text and vision. Labeled business outcomes still tend to be the main
+signal, with unsupervised features as a possible extra.
+
+
+==============================================================================
+28. REINFORCEMENT LEARNING OVERVIEW
+==============================================================================
+
+Reinforcement learning, or RL, studies how an agent can learn to act in an
+environment to maximize cumulative reward.
+
+The agent observes a state, chooses an action, receives a reward, and
+transitions to a new state. Over time it should learn a policy, a mapping
+from states to actions.
+
+This is different from standard supervised learning. The correct action is
+not usually given. Feedback may be delayed. Actions affect future data.
+
+A Markov decision process is the common mathematical frame. It assumes the
+next state depends on the current state and action, not on the full history,
+except insofar as the state already summarizes history.
+
+Value functions estimate how good a state or a state-action pair is.
+Policy methods optimize the action distribution directly. Actor-critic
+methods combine both.
+
+Exploration versus exploitation is the central tension. The agent must try
+unknown actions to learn, while also using what it already knows to gather
+reward.
+
+RL has succeeded in games, robotics, bidding, and some control problems. It
+is also easy to apply badly. Reward design is delicate. A misspecified
+reward can produce unwanted behavior.
+
+Sample efficiency is often a concern. Many RL methods need a lot of
+interaction, which is cheap in simulation and expensive in the real world.
+
+Offline RL tries to learn from logged data without further environment
+interaction. That setting is important in medicine, education, and business
+operations, where reckless exploration is unacceptable.
+
+For this basics guide, the key idea is enough: RL is learning from
+consequences over time, not from labeled snapshots alone.
+
+
+==============================================================================
+29. NEURAL NETWORKS AT A HIGH LEVEL
+==============================================================================
+
+A neural network is a composition of simple transformations, typically
+linear maps followed by nonlinear activation functions, stacked in layers.
+
+Each layer re-represents the input. Early layers may detect simple patterns.
+Later layers may detect more abstract ones. This is representation learning.
+
+Training uses an objective, such as cross-entropy, and adjusts weights by
+gradient-based optimization. Backpropagation computes those gradients
+efficiently.
+
+The universal approximation idea says that, with enough width or depth and
+suitable activations, networks can approximate a wide range of functions.
+That does not mean they will learn the right function from limited data.
+
+Practical neural nets succeed because architectures encode assumptions:
+local spatial structure in images, sequential structure in language, and so
+on.
+
+They need more data and more compute than many classical models. They also
+need careful optimization, regularization, and monitoring.
+
+For tabular data, neural nets are not automatically better than gradient
+boosting. For images, audio, and text, they usually are.
+
+Interpretability is a challenge. Some tools explain predictions locally,
+but a deep net is not a compact set of coefficients.
+
+Regularization includes weight decay, dropout, data augmentation, and early
+stopping. Architecture choice is itself a form of inductive bias.
+
+At a high level, think of a neural network as a flexible function class
+plus a learning algorithm. The function class is powerful. The learning
+algorithm is local and heuristic. Data and architecture decide whether that
+combination works.
+
+
+==============================================================================
+30. DEEP LEARNING FAMILIES
+==============================================================================
+
+Deep learning is neural networks with many layers and modern training
+recipes.
+
+Convolutional networks were designed for grid-like data such as images.
+Local filters are reused across positions, which matches the idea that a
+pattern can appear anywhere.
+
+Recurrent networks were designed for sequences. They carry a hidden state
+across time. They were important historically for language and time series,
+then were largely overtaken in language by transformers.
+
+Transformers use attention to let each position in a sequence gather
+information from other positions. They scale well and are the backbone of
+current large language models and many vision models.
+
+Graph neural networks operate on nodes and edges, for molecules, social
+networks, and knowledge graphs.
+
+Autoencoders learn to compress and reconstruct. Variational autoencoders
+add a probabilistic latent space.
+
+Generative adversarial networks train a generator against a discriminator.
+They were influential for image generation, though diffusion models later
+became more prominent.
+
+Diffusion models generate data by learning to reverse a gradual noising
+process. They are widely used for images and are expanding into other
+modalities.
+
+Deep learning is a toolbox of architectures, not a single algorithm. The
+high-level skill is matching architecture to data structure.
+
+Transfer learning is part of the culture. Train or download a model that
+already understands images or language, then adapt it to your smaller task.
+
+The costs are data, compute, energy, and operational complexity. Use deep
+learning when the problem's structure and scale justify those costs.
+
+
+==============================================================================
+31. EVALUATION METRICS FOR CLASSIFICATION
+==============================================================================
+
+A model that is not evaluated well is a model you do not understand.
+
+Accuracy is the fraction of correct predictions. It is intuitive and often
+misleading when classes are imbalanced. Predicting the majority class can
+yield high accuracy and zero usefulness.
+
+Confusion matrices show true positives, false positives, true negatives,
+and false negatives. Many metrics are summaries of that table.
+
+Precision asks, of the items labeled positive, how many were truly
+positive.
+
+Recall, or sensitivity, asks, of the truly positive items, how many did we
+find.
+
+There is usually a tradeoff. A more aggressive detector raises recall and
+can lower precision.
+
+The F1 score is a harmonic mean of precision and recall. It is useful when
+you care about both and when classes are imbalanced, but it still hides the
+operating threshold.
+
+ROC curves plot true positive rate against false positive rate across
+thresholds. AUC-ROC summarizes that curve. It can look optimistic on rare
+event problems.
+
+Precision-recall curves are often more informative for imbalanced data.
+AUC-PR focuses on the positive class.
+
+Log loss evaluates predicted probabilities, not only hard labels. It
+penalizes confident wrong answers.
+
+Calibration asks whether a predicted probability of 0.8 is correct about
+80 percent of the time. Some applications need this more than others.
+
+Choose metrics from the decision. A medical screening tool may need high
+recall. A spam filter may need high precision so that real mail is not
+lost.
+
+Never optimize a metric you would not actually want in production.
+
+
+==============================================================================
+32. EVALUATION METRICS FOR REGRESSION
+==============================================================================
+
+Regression metrics measure how close numeric predictions are to true
+values.
+
+Mean absolute error, or MAE, is the average absolute difference. It is
+easy to explain and less sensitive to huge errors than squared error.
+
+Mean squared error, or MSE, squares the differences before averaging. It
+penalizes large errors more heavily.
+
+Root mean squared error, or RMSE, puts MSE back on the original scale.
+
+Mean absolute percentage error is tempting because it sounds like a
+business percentage, but it behaves badly when true values are near zero
+and it treats errors asymmetrically.
+
+R-squared measures the fraction of variance explained relative to predicting
+the mean. It can be useful and also over-trusted. A high R-squared does not
+mean the model is good enough for decisions.
+
+Quantile losses are used when you care about over-prediction versus
+under-prediction differently, or when you want prediction intervals.
+
+The right metric depends on the cost of errors. If missing a large spike is
+disastrous, squared error or a tail-sensitive metric may be better. If all
+errors cost linearly, MAE may be better.
+
+Always inspect residuals. A good average metric can hide systematic failure
+in a subgroup, at a certain time of day, or in a region of the feature
+space.
+
+Plot predicted versus actual. Look for curvature, funnel shapes, and clumps
+of errors.
+
+For counts and skewed targets, consider whether you should transform the
+target or use a loss that matches the outcome type.
+
+As with classification, the reported number should match the real use.
+
+
+==============================================================================
+33. RANKING, CLUSTERING, AND OTHER METRICS
+==============================================================================
+
+Not every problem is a single-label classification or a simple regression.
+
+Ranking systems are judged by whether the useful items appear near the top.
+Metrics include precision at k, recall at k, mean average precision, and
+normalized discounted cumulative gain.
+
+A recommender can have strong rating RMSE and still rank poorly, or the
+reverse. Optimize the thing users experience.
+
+Clustering evaluation is harder. If labels exist, you can use adjusted rand
+index or mutual information against those labels. If not, you use internal
+scores such as silhouette, plus human review.
+
+Internal clustering scores can be gamed by the choice of k and do not
+guarantee usefulness.
+
+Generative models are evaluated with likelihoods, distribution distances,
+human judgment, and downstream task utility. No single number captures
+"this image looks real" perfectly.
+
+Anomaly detection often uses precision-recall at low false positive rates,
+because alerts are costly.
+
+Fairness evaluation asks whether error rates, scores, or outcomes differ
+across groups in ways that matter morally and legally. There is no one
+fairness metric. Different criteria can conflict.
+
+Latency, throughput, memory, and cost are also evaluation dimensions. A
+model that is accurate in a notebook and too slow in an API is incomplete.
+
+The high-level point is to measure what you actually care about, including
+operational and human factors, not only the default score a library prints.
+
+
+==============================================================================
+34. CROSS-VALIDATION AND ROBUST EVALUATION
+==============================================================================
+
+Cross-validation rotates the role of validation folds so that every example
+is used for evaluation once, while still being used for training in other
+rounds.
+
+k-fold cross-validation splits the data into k parts. Train on k minus one
+parts, validate on the held-out part, and average the scores.
+
+It uses data more efficiently than a single split, which is valuable when
+datasets are small.
+
+It is not a cure-all. If examples are dependent, random folds leak. Use
+grouped or time-aware variants.
+
+Leave-one-out cross-validation is an extreme case with k equal to the
+number of examples. It is sometimes used on tiny datasets and can be
+computationally heavy.
+
+Repeated cross-validation reduces the luck of a particular split.
+
+When you tune hyperparameters inside cross-validation, you need a nested
+scheme or a separate final test set. Otherwise the CV score becomes
+optimistic.
+
+Report not only the mean score but also the spread across folds. A method
+that wins by a tiny unstable margin may not be a real win.
+
+Evaluation should include slices: by segment, by time, by data source. A
+global average can hide a collapsing subgroup.
+
+Robust evaluation also means checking sensitivity to random seeds, to label
+noise, and to reasonable data perturbations.
+
+If a result disappears under a slightly different split, do not bet the
+product on it.
+
+
+==============================================================================
+35. REGULARIZATION AND MODEL SELECTION
+==============================================================================
+
+Regularization is any strategy that constrains a model to improve
+generalization, usually by limiting effective complexity.
+
+L2 regularization, also called weight decay, keeps weights small. L1
+regularization encourages sparsity. Elastic net combines them.
+
+For trees, regularization looks like depth limits, leaf size minimums,
+shrinkage, and subsampling.
+
+For neural nets, it includes weight decay, dropout, augmentation, and
+sometimes architectural bottlenecks.
+
+Early stopping is regularization by time. Stop when validation performance
+peaks rather than when training loss is fully minimized.
+
+More data is a form of regularization in effect: extra examples make it
+harder to memorize noise.
+
+Model selection is the process of choosing among algorithms, features, and
+hyperparameters using validation evidence.
+
+The search can be manual, grid-based, random, or guided by Bayesian
+optimization. Random search is often surprisingly strong because some
+hyperparameters matter more than others.
+
+It is easy to over-search. The more configurations you try on the same
+validation set, the more you overfit that set.
+
+Occam's razor is a heuristic, not a law. Prefer the simpler model when
+performance is similar, because it is usually easier to maintain, explain,
+and debug.
+
+Model selection should include practical constraints: inference budget,
+implementation complexity, and how painful it will be to retrain.
+
+A selected model is a hypothesis about the future. Keep enough evaluation
+discipline that the hypothesis is honest.
+
+
+==============================================================================
+36. FEATURE ENGINEERING IN PRACTICE
+==============================================================================
+
+Feature engineering is the craft of turning raw records into useful inputs.
+
+For numeric data, you might clip outliers, take logs, build ratios, bin
+values, or compute rolling statistics.
+
+For categoricals, you might group rare levels, encode frequencies, or
+learn embeddings.
+
+For timestamps, you might extract hour, day of week, season, time since an
+event, or lags.
+
+For text, you might normalize case, handle tokenization, remove boilerplate,
+and choose between sparse counts and dense embeddings.
+
+For geospatial data, you might use distances to landmarks, grid cells, or
+learned location embeddings.
+
+Domain knowledge is a multiplier. A fraud analyst, a clinician, or a
+mechanical engineer often knows which combinations matter.
+
+Automated feature tools exist and can help, but they can also leak target
+information and explode dimensionality. They still need validation hygiene.
+
+Good features are available at prediction time, stable enough over the
+model's life, and causally or at least predictively related to the target.
+
+Interaction features can help linear models a lot and tree models less,
+because trees can learn interactions by successive splits. Still, a well-
+chosen interaction can help trees too by making the pattern easier to find.
+
+Count features and historical aggregates are powerful in user modeling.
+They must be computed with time-respecting windows to avoid leakage.
+
+Feature stores in industry try to make these transformations consistent
+between training and serving. Consistency is not a luxury. Train-serve skew
+is a common silent failure.
+
+Spend time here. Many "algorithm" wins are actually feature wins.
+
+
+==============================================================================
+37. HANDLING IMBALANCED DATA
+==============================================================================
+
+Imbalance means some classes or rare events appear much less often than
+others.
+
+This is normal. Fraud, disease, churn, and defects are often rare. The
+model's job is frequently to find the rare case.
+
+Accuracy becomes a trap. Always look at precision, recall, and
+precision-recall curves, or at cost-weighted metrics.
+
+Techniques fall into several buckets.
+
+You can change the data by oversampling the rare class, undersampling the
+common class, or synthesizing examples. Synthesis can help or can invent
+unrealistic points.
+
+You can change the loss by class weights or focal-style emphasis on hard
+examples.
+
+You can change the decision threshold rather than the training procedure.
+This is often the simplest and most neglected lever.
+
+You can change the problem into ranking: put the riskiest cases first for
+human review.
+
+None of these methods creates information that is not in the features. If
+the rare class looks identical to the common class, no sampling trick will
+save you.
+
+Be careful with evaluation. Oversampling before splitting leaks. Any
+resampling should happen inside the training fold only.
+
+Class imbalance also interacts with calibration. After reweighting, scores
+may no longer match true frequencies. Recalibrate if you need probabilities.
+
+The high-level strategy is: pick a metric that matches the rare-event
+decision, then use the simplest intervention that improves that metric on
+honest validation data.
+
+
+==============================================================================
+38. TIME SERIES AND SEQUENTIAL DATA
+==============================================================================
+
+Time series data is ordered. That order is information, and it is also a
+source of leakage if ignored.
+
+A forecast uses past values, and possibly other covariates, to predict the
+future. Seasonality, trend, and autocorrelation are common structures.
+
+Simple baselines are strong: last value, seasonal last value, moving
+averages. Many fancy models fail to beat them.
+
+Classical statistical methods such as exponential smoothing and ARIMA-style
+models remain useful, especially for a modest number of series with clear
+structure.
+
+Machine learning methods turn forecasting into supervised learning by using
+lags and calendar features. Tree models can work well with rich covariates.
+
+Sequence models, including recurrent nets and transformers, can learn
+longer patterns when there is enough data.
+
+Evaluation must be temporal. Walk-forward validation mimics production
+forecasting. Random shuffles do not.
+
+You should also decide the forecast horizon and the update frequency. A
+model that is good one day ahead may be poor thirty days ahead.
+
+Concept drift is common. Consumer behavior, markets, and sensors change.
+Retraining schedules and drift detectors matter more here than in static
+problems.
+
+Sequential data is broader than forecasting. Text, speech, click streams,
+and event logs are sequences. The same caution applies: the past can leak
+into the future if you are sloppy with windows.
+
+At a high level, respect time, beat simple baselines, and measure
+performance at the horizon you will actually use.
+
+
+==============================================================================
+39. RECOMMENDATION SYSTEMS AT A HIGH LEVEL
+==============================================================================
+
+Recommenders suggest items to users: products, songs, articles, or people.
+
+Collaborative filtering uses patterns of who liked what. If two users
+agreed in the past, they may agree again. Matrix factorization is a classic
+collaborative method.
+
+Content-based methods use item features and user preferences over those
+features. They help with new items that have descriptions but no
+interactions yet.
+
+Hybrid systems combine both.
+
+Modern recommenders often use two-stage designs. A candidate generator
+retrieves a few hundred items. A ranker scores them with a richer model.
+
+Implicit feedback such as clicks and watch time is more common than
+explicit star ratings. Implicit data is abundant and biased. People click
+what they are shown.
+
+That bias is a deep issue. A model trained on logged clicks can reinforce
+the previous policy. Off-policy evaluation and exploration are advanced but
+important topics.
+
+Beyond accuracy, recommenders are judged on diversity, novelty, coverage,
+and business constraints such as inventory.
+
+Cold start is the problem of new users or new items with little history.
+Content features, popularity priors, and onboarding questions are typical
+remedies.
+
+A recommender is not only an algorithm. It is a feedback loop with the
+product UI, the catalog, and user behavior.
+
+At a high level, start with a strong popularity baseline, add collaborative
+signal if data supports it, and evaluate with ranking metrics plus online
+tests when possible.
+
+
+==============================================================================
+40. NATURAL LANGUAGE PROCESSING BASICS
+==============================================================================
+
+Natural language processing, or NLP, applies machine learning to text and
+speech-derived language.
+
+Text is discrete and compositional. Words have order. Meaning depends on
+context. Ambiguity is normal.
+
+Classical NLP used sparse features: bags of words, n-grams, and linguistic
+annotations. Naive Bayes, linear models, and SVMs were standard.
+
+Modern NLP uses embeddings: dense vectors that place similar words or
+sentences near each other. Static embeddings assign one vector per word.
+Contextual embeddings change with surrounding text.
+
+Transformers pretrained with self-supervision are the current default for
+many language tasks. They can be fine-tuned or prompted.
+
+Typical tasks include classification, named entity recognition, translation,
+summarization, retrieval, question answering, and generation.
+
+Evaluation is task-specific. Classification uses the usual metrics.
+Generation is harder because many outputs can be valid. Automatic scores
+and human review are both used.
+
+Practical NLP still depends on data cleaning. Language identification,
+duplication, personally identifiable information, and domain mismatch can
+dominate model choice.
+
+Retrieval-augmented systems combine search with generation. Documents are
+indexed, relevant passages are fetched, and a model uses them to answer.
+This is a common pattern when facts must stay current.
+
+For a basics course, remember three ideas. Language needs a representation.
+Context matters. Pretrained models transfer well but still fail on domain
+shift, hallucination, and poorly specified tasks.
+
+Classical methods remain useful for simple, small, or highly constrained
+text problems.
+
+
+==============================================================================
+41. COMPUTER VISION BASICS
+==============================================================================
+
+Computer vision asks machines to interpret images and video.
+
+An image is a grid of pixels, but the useful structure is objects, textures,
+lighting, and spatial relationships.
+
+Classical vision used hand-crafted features and shallow classifiers. Modern
+vision uses deep networks trained on large image collections.
+
+Core tasks include image classification, object detection, segmentation,
+optical flow, pose estimation, and image generation.
+
+Convolutional networks exploit local spatial structure. Vision transformers
+treat image patches as tokens and also perform strongly, especially at
+scale.
+
+Data augmentation is central: crops, flips, color jitter, and more. It
+expands effective dataset size and encodes invariances you want the model
+to have.
+
+Transfer learning is the default for small image datasets. Start from a
+network trained on a large corpus, then adapt.
+
+Evaluation must match the task. Classification accuracy is not enough for
+detection, where localization quality matters. Segmentation uses overlap
+measures such as intersection over union.
+
+Vision models can be brittle. Stickers, lighting changes, or unusual
+viewpoints can cause failures that a human would find trivial.
+
+They can also pick up spurious cues, such as a hospital token in medical
+images that correlates with a label but is not a clinical finding.
+
+At a high level, vision succeeded because architecture, data scale, and
+compute aligned with the structure of images. The remaining hard parts are
+robustness, data quality, and using predictions responsibly.
+
+
+==============================================================================
+42. GENERATIVE MODELS AT A HIGH LEVEL
+==============================================================================
+
+Discriminative models predict a label or value given an input. Generative
+models aim to model how data itself is distributed, or to create new
+samples.
+
+A simple generative model in classical ML is a Gaussian mixture. Naive
+Bayes is generative in the classification sense because it models class-
+conditional feature distributions.
+
+Modern generative models include autoregressive models, variational
+autoencoders, generative adversarial networks, and diffusion models.
+
+Autoregressive models predict the next token or next pixel given the past.
+Language models are the most visible example.
+
+VAEs learn a latent code from which data can be reconstructed and sampled.
+
+GANs pit a generator against a discriminator. They can produce sharp
+samples but can be unstable to train.
+
+Diffusion models learn to denoise. They have become a leading approach for
+high-quality image synthesis.
+
+Generative models are used for data augmentation, simulation, design,
+media, and as world models inside agents. They also raise issues around
+copyright, misinformation, and privacy.
+
+Evaluation is difficult. Likelihood, sample quality, diversity, and
+downstream usefulness can disagree.
+
+At a high level, generation is density modeling plus a sampling procedure.
+The practical question is whether samples are useful, controllable, and
+safe enough for the application.
+
+Not every problem needs generation. If you only need a decision, a
+discriminative model is often simpler.
+
+
+==============================================================================
+43. PRACTICAL ENGINEERING CONCERNS
+==============================================================================
+
+A notebook result is not a product.
+
+Data pipelines must be reliable. Schema changes, missing files, and silent
+unit mismatches can wreck models without crashing the code.
+
+Training must be reproducible enough that you can explain a change in
+metrics. Log code versions, data versions, and hyperparameters.
+
+Serving requires a stable input schema. The features computed in training
+must match the features computed online. This is a major source of bugs.
+
+Latency budgets decide algorithm families. A huge ensemble may win a
+leaderboard and miss a millisecond SLA.
+
+Throughput and cost matter at scale. A slightly worse model that is cheaper
+to run can be the right business choice.
+
+Monitoring should track data drift, prediction distributions, and, when
+possible, realized outcomes. Alerting should be tied to actions, not only
+to dashboards nobody reads.
+
+Rollback plans are part of modeling. If a new model misbehaves, you need a
+previous version ready.
+
+Security matters. Models can be abused through prompt injection in language
+systems, adversarial inputs in vision, and data poisoning in training.
+Treat the model as part of the attack surface.
+
+Privacy matters. Training data can be memorized. Access control, data
+minimization, and sometimes differential privacy enter the design.
+
+Team process matters too. Labeling guidelines, review of errors, and a
+clear owner for the model in production separate serious practice from
+demo culture.
+
+Machine learning systems are software systems with extra uncertainty. Apply
+software engineering discipline, then add ML-specific tests.
+
+
+==============================================================================
+44. ETHICS, FAIRNESS, AND RESPONSIBLE USE
+==============================================================================
+
+Machine learning systems affect people. Accuracy is not the only criterion.
+
+Bias can enter through historical data, sampling, labeling, and proxy
+targets. A model can be technically valid and still harmful.
+
+Fairness is contextual. Equal error rates, equal opportunity, and equal
+outcomes are different demands. You cannot always satisfy all of them at
+once. The choice is ethical and legal, not only mathematical.
+
+Transparency varies by domain. A credit or hiring model may require
+explanations. A spam filter may not. Choose methods that match the
+accountability need.
+
+Consent and privacy are first-class constraints. The fact that data exists
+does not mean it should be used.
+
+Safety includes avoiding overconfident predictions in high-stakes settings,
+providing human override, and knowing when the model should abstain.
+
+Environmental cost is part of responsible practice for large training runs.
+Use large models when they are needed, not as a default display of scale.
+
+Documentation such as model cards and datasheets helps others understand
+intended use, limits, and evaluation gaps.
+
+Responsible use also means resisting tasks that should not be automated.
+Some decisions require human judgment, contestability, and dignity.
+
+The high-level habit is to ask, before modeling: who is affected if we are
+wrong, who is not represented in the data, and what happens with the
+prediction in the real workflow.
+
+
+==============================================================================
+45. COMMON FAILURE MODES
+==============================================================================
+
+Many ML failures are repetitive. Learning the patterns is cheaper than
+rediscovering them.
+
+Leakage is first. If a feature is only known after the outcome, the model
+cheats.
+
+Wrong splits are second. Time, groups, and near-duplicates all create
+over-optimistic tests.
+
+Label errors are third. The model learns the annotator's habits, including
+mistakes.
+
+Distribution shift is fourth. The world changed, or the product attracted a
+new population.
+
+Spurious correlation is fifth. The model uses a shortcut that worked in
+training, such as a background texture instead of the object.
+
+Metric mismatch is sixth. You optimized accuracy when the business needed
+recall, or RMSE when users needed ranking.
+
+Train-serve skew is seventh. Offline features do not match online features.
+
+Feedback loops are eighth. The model's outputs change the future data, then
+the next model trains on a distorted world.
+
+Under-specified problems are ninth. Stakeholders wanted a causal
+intervention and you built a correlational predictor.
+
+Fragile pipelines are tenth. A silent null, an encoding change, or a
+timezone bug can be as damaging as a bad algorithm.
+
+When a model fails, do not start by swapping algorithms. Inspect data,
+splits, labels, slices, and the decision threshold first.
+
+Error analysis is the fastest path back to progress. Look at false
+positives and false negatives until a pattern appears.
+
+
+==============================================================================
+46. HOW TO CHOOSE AN ALGORITHM
+==============================================================================
+
+Algorithm choice is a constraint-satisfaction problem, not a popularity
+contest.
+
+Start from the data type. Tables, text, images, graphs, and sequences point
+toward different families.
+
+Then consider size. Small tabular data often favors linear models or
+shallow trees. Medium tabular data often favors random forests or gradient
+boosting. Large perceptual data often favors deep networks.
+
+Then consider the need for probabilities, explanations, and latency.
+
+Then consider implementation cost. A slightly better model that your team
+cannot monitor is a worse system.
+
+A reasonable default path for tabular prediction is: baseline mean or
+majority class, then logistic or linear regression, then a random forest,
+then gradient boosting. Stop when gains flatten.
+
+A reasonable default path for text classification is: a linear model on
+sparse features, then a pretrained transformer if needed.
+
+A reasonable default path for images is: a pretrained convolutional or
+vision transformer model, adapted to your labels.
+
+Do not choose reinforcement learning if supervised data already answers
+the question. Do not choose deep learning if a linear model is enough.
+
+Compare models on the same split, the same features unless features are
+part of the method, and the same metric.
+
+Include a sanity-check model that should lose. If it does not lose, your
+evaluation is broken.
+
+The best algorithm is the one that meets the product constraints with
+honest evaluation and acceptable risk.
+
+
+==============================================================================
+47. A COMPACT ALGORITHM MAP
+==============================================================================
+
+This section is a field guide in prose.
+
+If you need a numeric prediction from table columns, think linear
+regression, regularized linear models, random forests, and gradient
+boosting.
+
+If you need a class label from table columns, think logistic regression,
+trees, forests, boosting, and sometimes SVM or k-NN for smaller data.
+
+If you need probabilities and interpretability, start with logistic
+regression and calibrated boosted trees.
+
+If you need to group unlabeled rows, think k-means for compact blobs,
+hierarchical clustering for small exploratory sets, and density-based
+methods for irregular shapes with noise.
+
+If you need to visualize high-dimensional data, think PCA first, then
+nonlinear embeddings for local structure, with caution.
+
+If you need to find co-occurring items, think association rules.
+
+If you need to rank items for a user, think collaborative filtering,
+content features, and two-stage ranking.
+
+If you need to classify text, think linear models on n-grams for simple
+cases and pretrained transformers for harder language.
+
+If you need to understand images, think convolutional or transformer
+vision models with transfer learning.
+
+If you need an agent to act over time, think reinforcement learning, and
+first ask whether imitation or supervised ranking would be safer.
+
+If you need new samples, think generative models, and first ask whether
+generation is truly required.
+
+If you are unsure, fit a simple baseline. The baseline is part of the map.
+It tells you how much work is left.
+
+Keep this map loosely. New architectures appear, but the matching of data
+structure to inductive bias changes more slowly than brand names.
+
+
+==============================================================================
+48. GLOSSARY
+==============================================================================
+
+Activation function: a nonlinearity applied in a neural network layer.
+
+Attention: a mechanism that weights which parts of an input to focus on.
+
+AUC: area under a curve, often ROC or precision-recall.
+
+Backpropagation: the algorithm for computing gradients in neural nets.
+
+Baseline: a simple comparison method.
+
+Batch: a subset of data used in one optimization step.
+
+Calibration: agreement between predicted probabilities and observed
+frequencies.
+
+Classification: predicting discrete labels.
+
+Clustering: grouping examples by similarity without labels.
+
+Cross-validation: rotating validation folds to assess performance.
+
+Decision boundary: the surface that separates predicted classes.
+
+Embedding: a dense vector representation of an object.
+
+Epoch: one pass over the training data.
+
+Feature: an input variable.
+
+Fine-tuning: adapting a pretrained model to a specific task.
+
+Generalization: performance on new data.
+
+Gradient: the direction of steepest increase of a function; training often
+steps opposite the gradient of the loss.
+
+Hyperparameter: a configuration choice set outside the main parameter fit.
+
+Inference: producing predictions from a trained model.
+
+Label: the supervised target.
+
+Loss: a measure of error to be reduced.
+
+Overfitting: fitting noise or idiosyncrasies in the training set.
+
+Parameter: a value learned from data.
+
+Pipeline: the chained steps from raw input to prediction.
+
+Policy: in RL, the agent's action strategy.
+
+Regression: predicting continuous targets.
+
+Regularization: a constraint that improves generalization.
+
+Representation: the form in which data is presented to a model.
+
+Reward: in RL, the feedback signal.
+
+Split: a partition of data for train, validation, or test.
+
+Supervised learning: learning from labeled examples.
+
+Token: a unit of text, such as a subword.
+
+Transformer: an architecture built around attention.
+
+Underfitting: failing to capture available signal.
+
+Unsupervised learning: learning structure without labels.
+
+Validation set: data used for model decisions during development.
+
+Variance: sensitivity of a model to the training sample.
+
+Weight: a parameter in a linear or neural model.
+
+
+==============================================================================
+49. SUGGESTED LEARNING PATH
+==============================================================================
+
+If you are new, do not start with the largest model. Start with ideas that
+transfer.
+
+First, learn the vocabulary of features, labels, splits, and metrics. You
+cannot diagnose models without that language.
+
+Second, implement or at least closely inspect linear regression and
+logistic regression. They teach loss, optimization, and coefficients.
+
+Third, learn decision trees and then forests or boosting. This is the
+practical core of tabular machine learning.
+
+Fourth, learn clustering and PCA so that unlabeled data is not a mystery.
+
+Fifth, learn the bias-variance story and regularization until it feels
+intuitive. This is the conceptual backbone of the whole field.
+
+Sixth, learn enough neural networks to understand representation learning,
+then look at one applied domain: text or vision.
+
+Seventh, practice error analysis on real messy data. Courses that only use
+clean toy datasets hide the true job.
+
+Eighth, learn evaluation design, leakage, and monitoring. This is what
+separates demos from systems.
+
+Along the way, keep a simple computing stack you can actually run. One
+language, one notebook or script environment, and one plotting habit are
+enough at the beginning.
+
+Read algorithm high-level descriptions before implementations. If you
+cannot explain what a method assumes, you are not ready to tune it.
+
+Then implement small versions. A tiny k-means or a tiny logistic regressor
+teaches more than a dozen unread library calls.
+
+Finally, return to baselines forever. Experts still start simple.
+
+
+==============================================================================
+50. CLOSING SUMMARY
+==============================================================================
+
+Machine learning is the craft of turning data into generalizable decisions.
+
+The field looks like a zoo of algorithms, but most of them are variations
+on a few ideas: represent the input, measure error, search for a better
+function, and check that the function still works on data it has not seen.
+
+Supervised learning predicts known targets. Unsupervised learning finds
+structure. Reinforcement learning learns from sequential rewards.
+Self-supervision extracts signal from the data's own regularities.
+
+Linear models are transparent and fast. Trees and boosting dominate many
+tabular problems. Neural networks dominate perceptual and language tasks
+when data and compute are sufficient. Clustering and PCA help you see and
+compress unlabeled data.
+
+No algorithm removes the need for clean problem statements, honest splits,
+and metrics that match real costs.
+
+Most failures come from data issues, leakage, shift, and metric mismatch,
+not from picking the second-best model family.
+
+A practical practitioner therefore becomes good at three things: framing
+the task, understanding what each algorithm assumes, and evaluating with
+discipline.
+
+If you remember only one operational rule, remember this. Start with a
+simple baseline, measure it fairly, inspect the errors, and add complexity
+only when the errors say you should.
+
+If you remember only one conceptual rule, remember generalization. The
+model exists for the next example, not for the ones it has already seen.
+
+That is machine learning at a high level: not a list of magic names, but a
+set of tools for learning from data without fooling yourself.
+
+The algorithms in this document are starting points. Each one can be
+studied more deeply in mathematics, in software, and in domain practice.
+
+Use them as a map. Then go look at real data. The map is useful only when
+you walk the terrain.
+
+End of document.
